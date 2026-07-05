@@ -1,9 +1,4 @@
 /* ============================================================
-   Google Fonts
-   ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap');
-
-/* ============================================================
    CSS カスタムプロパティ
    ============================================================ */
 :root {
@@ -401,6 +396,39 @@ footer {
   border-radius: 12px;
   box-shadow: rgba(0, 0, 0, 0.1) 0 30px 80px;
   object-fit: contain;
+}
+
+#lb-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#lb-close:hover {
+  background: #ffffff;
+  color: var(--rose-dark);
+}
+
+/* ============================================================
+   フォーカスインジケータ
+   ============================================================ */
+.card:focus-visible,
+.btn:focus-visible,
+.nav-links a:focus-visible,
+.nav-brand:focus-visible,
+#lb-close:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
 }
 
 /* ============================================================

@@ -5,16 +5,24 @@
   const lb    = document.getElementById('lb');
   const lbImg = lb.querySelector('img');
 
+  var lastFocused = null;
+
   function openLb(src) {
+    lastFocused = document.activeElement;
     lbImg.src = src;
     lb.classList.add('active');
     document.body.style.overflow = 'hidden';
+    lb.focus();
   }
 
   function closeLb() {
     lb.classList.remove('active');
     lbImg.src = '';
     document.body.style.overflow = '';
+    if (lastFocused) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
   }
 
   // カードクリックで開く
@@ -38,6 +46,9 @@
       closeLb();
     }
   });
+
+  // 閉じるボタン
+  document.getElementById('lb-close').addEventListener('click', closeLb);
 
   // Escape キーで閉じる
   document.addEventListener('keydown', function (e) {
@@ -73,7 +84,12 @@
     anchor.addEventListener('click', function (e) {
       var targetId = anchor.getAttribute('href');
       if (targetId === '#') return;
-      var target = document.querySelector(targetId);
+      var target;
+      try {
+        target = document.querySelector(targetId);
+      } catch (err) {
+        return;
+      }
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth' });
