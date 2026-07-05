@@ -1,0 +1,443 @@
+/* ============================================================
+   Google Fonts
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap');
+
+/* ============================================================
+   CSS カスタムプロパティ
+   ============================================================ */
+:root {
+  --rose:        #e8a4b8;
+  --rose-dark:   #d48fa3;
+  --pink-tint:   #fff0f3;
+  --bg:          #ffffff;
+  --bg-warm:     #faf9f5;
+  --bg-surface:  #fafafa;
+  --text:        #333333;
+  --muted:       #888888;
+  --faint:       #bbbbbb;
+  --border:      #eeeeee;
+  --overlay:     rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   リセット / ベース
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: url('assets/bg-2k.png');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   レイアウト
+   ============================================================ */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ============================================================
+   スクロール出現アニメーション
+   ============================================================ */
+.fade {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   セクション共通
+   ============================================================ */
+section {
+  padding: 96px 0;
+}
+
+.sec-line {
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rose);
+  margin-bottom: 20px;
+}
+
+.sec-heading {
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.sec-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 56px;
+}
+
+/* ============================================================
+   ナビゲーション
+   ============================================================ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-brand {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--rose);
+}
+
+/* ============================================================
+   ヒーローセクション
+   ============================================================ */
+#hero {
+  padding: 120px 0 112px;
+  background-color: var(--bg-warm);
+  background-image: url('assets/hero-2k.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-inner {
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 56px 48px;
+  border-radius: 8px;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: var(--pink-tint);
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 28px;
+}
+
+.hero-h1 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.hero-lead {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   ボタン
+   ============================================================ */
+.btn {
+  display: inline-block;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  padding: 14px 32px;
+  border-radius: 50px;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--rose);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--rose-dark);
+  box-shadow: rgba(232, 164, 184, 0.4) 0 10px 30px;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+/* ============================================================
+   Works セクション
+   ============================================================ */
+#works {
+  background: var(--bg);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ============================================================
+   カード
+   ============================================================ */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: rgba(0, 0, 0, 0.08) 0 2px 8px;
+}
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.card-body {
+  padding: 20px 24px 24px;
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: var(--pink-tint);
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   Skills セクション
+   ============================================================ */
+#skills {
+  background: var(--bg-warm);
+}
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  font-family: sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 50px;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.chip:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+/* ============================================================
+   フッター / Contact セクション
+   ============================================================ */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+#contact {
+  padding: 96px 0 80px;
+}
+
+.contact-inner {
+  text-align: center;
+}
+
+.contact-inner .sec-line {
+  margin: 0 auto 20px;
+}
+
+.contact-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+.copyright {
+  margin-top: 64px;
+  font-size: 0.8rem;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   ライトボックス
+   ============================================================ */
+#lb {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+#lb.active {
+  display: flex;
+}
+
+#lb img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 30px 80px;
+  object-fit: contain;
+}
+
+/* ============================================================
+   レスポンシブ
+   ============================================================ */
+@media (max-width: 960px) {
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 20px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-inner {
+    padding: 36px 28px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .btn {
+    text-align: center;
+  }
+
+  section {
+    padding: 72px 0;
+  }
+}
